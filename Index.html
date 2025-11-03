@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blooket</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #blooketFrame {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <iframe 
+        id="blooketFrame" 
+        src="https://play.blooket.com/play"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        allow="fullscreen *">
+    </iframe>
+    
+    <script>
+        // Force load if iframe gets blocked
+        setTimeout(() => {
+            if (document.getElementById('blooketFrame').contentWindow.location.href === 'about:blank') {
+                window.location.href = "https://play.blooket.com/play";
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
